@@ -24,6 +24,30 @@
           "value": "确定任意谢尔宾斯基图的受限支配集最小基数，覆盖所有小于字母表大小的正整数限制。"
         }
       },
+      "review": {
+        "boundary_cases": "The word length may be one, in which case the graph is a complete graph and the exponent is zero. The limit may equal one or one less than the alphabet size. Alphabet size two and limit one give the smallest admissible alphabet.",
+        "correspondence": {
+          "conclusion": "For every admissible triple, the least size is the alphabet size minus the limit, multiplied by the alphabet size raised to one less than the word length.",
+          "correspondence": "The graph uses finite indexed digits and the paper’s three adjacency clauses. The eligible finite subsets give a nonempty set of natural cardinalities whose infimum is the attained minimum.",
+          "definitions": "Vertices are fixed length words, adjacency is determined by the first differing coordinate and exchanged constant suffixes, and the minimum is over dominating sets satisfying the selected vertex bound.",
+          "hypotheses": "Word length and the limit are positive integers, and the limit is at most the alphabet size minus one. These bounds imply an alphabet size of at least two and justify the natural number representation.",
+          "reviewer": "site-review-41jkehLUPs96-oC98ZoYoDQGPohIIH8c920tZuc552M",
+          "scope": "The formal target is the universal equality in Conjecture Twelve. Božović’s two special case theorems supply context, and Trureturing’s fixed declaration provides a proof of the universal assertion.",
+          "source_statement": "The frozen statement expresses Dragana Božović’s Conjecture Twelve in Section Six of the first arXiv version. The definitions follow Section Two of that version."
+        },
+        "dependencies": "The frozen target uses Mathlib finite types, simple graphs, their finite open neighborhoods and the natural number infimum. The proof reference is the separate Trureturing declaration fixed at the cited commit.",
+        "domains": "The paper uses integers subject to bounds that force positivity. Lean quantifies their natural number representatives. Finite indices preserve the coordinate order after shifting the paper’s one based indices by one.",
+        "evidence": {
+          "audit_sha256": "fdb74aeb692b94110873eac696810ad75bb2086760896b40c4e6baa06f9d2eff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a3da0eed75c9c56fb41e73065c0de8c18d9dc4976a74edaf5c34aca29945fe5"
+        },
+        "nonvacuity": "The parameter bounds admit word length one, alphabet size two and limit one. For each admissible triple the whole finite vertex set is dominating and has zero outside neighbors at every selected vertex.",
+        "preparer": "site-publication-13714d0f8d59b1087608729fb8b24010d40a2f80",
+        "reviewer": "site-review-41jkehLUPs96-oC98ZoYoDQGPohIIH8c920tZuc552M",
+        "source_sha256": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f",
+        "target_digest": "25e2ab514311d521e142c399c5e4b50b54d33571ddfdb65536e5293b67bc40a4"
+      },
       "source": {
         "authors": [
           "Dragana Božović"
@@ -34,7 +58,7 @@
         "revision": "13714d0f8d59b1087608729fb8b24010d40a2f80",
         "sha256": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25e2ab514311d521e142c399c5e4b50b54d33571ddfdb65536e5293b67bc40a4"
     }
   }
