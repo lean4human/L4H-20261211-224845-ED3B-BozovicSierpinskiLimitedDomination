@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Word length one, limit one and limit equal to alphabet size minus one are included. Alphabet size two permits exactly limit one.",
+      "clause": "parameter-range",
+      "conclusion": "The implication ends in the exact limited domination equality for each triple. It preserves every triple admitted by the source.",
+      "definitions": "The three natural numbers represent the admissible integers in the paper. The rank is one less than word length, with natural subtraction exact on this domain.",
+      "dependencies": "This clause uses natural number order and subtraction. Positive word length and alphabet size ensure the relevant subtractions represent the integer expressions.",
+      "hypotheses": "The source assumes positive word length and a limit between one and alphabet size minus one inclusive. These inequalities imply an alphabet of size at least two, as stated explicitly in Lean.",
+      "nonvacuity": "Word length one, alphabet size two and limit one satisfy all four Lean hypotheses and determine a graph with two vertices.",
+      "quantifiers": "The universally quantified variables are word length, alphabet size and the permitted outside neighbor count. The assertion applies to each triple satisfying the bounds.",
+      "scope_and_credit": "The full parameter range comes from Božović’s Conjecture Twelve. The two special case theorems do not add hypotheses to the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At word length one there is a single coordinate. At alphabet size two the two letters are zero and one.",
+      "clause": "word-vertices",
+      "conclusion": "The function type has exactly the same words as the Cartesian power in the paper. Subtracting one from the source coordinate indices preserves their order.",
+      "definitions": "The coordinates run through the rank plus one positions, and each coordinate has one of the finitely many letters from zero up to alphabet size minus one.",
+      "dependencies": "The vertex type uses Mathlib finite types and the finite function type instance. It requires only the rank and the alphabet size.",
+      "hypotheses": "Positive word length ensures rank plus one equals the original length. The alphabet size lower bound gives at least two letters as in the graph definition.",
+      "nonvacuity": "The constant zero word exists since the alphabet size is positive. The set of all words is finite for every admissible parameter triple.",
+      "quantifiers": "A vertex assigns a letter to every coordinate in the finite index type. Every allowed word occurs and two assignments describe the same word precisely when they agree at every coordinate.",
+      "scope_and_credit": "Section Two recalls the classical Sierpiński graph definition. This word domain is the graph family used by Božović in Conjecture Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first coordinate the prefix requirement is vacuous. At the last coordinate the suffix requirement is vacuous. A single coordinate gives all edges between distinct letters.",
+      "clause": "first-difference-adjacency",
+      "conclusion": "Adjacency holds exactly for the pairs described in Section Two, since the same ordered coordinate can witness each of the three tests after the index shift.",
+      "definitions": "The Lean adjacency predicate uses the defining index, prefix equality, inequality at the index and the two exchanged suffix equalities. The graph also establishes symmetry and absence of loops.",
+      "dependencies": "Finite coordinate order supplies the earlier and later tests. Symmetry exchanges the words and the suffix identities, and irreflexivity follows from the required unequal letters.",
+      "hypotheses": "Both words have the same positive length and alphabet. The inequality at the witnessing coordinate already implies that the vertices are distinct.",
+      "nonvacuity": "For any admissible parameters two words may agree until the final coordinate and differ there, since at least two letters exist.",
+      "quantifiers": "For each pair of words there must exist a coordinate where the letters differ. Universal quantifiers then enforce agreement at every earlier position and both exchanged letter identities at every later position.",
+      "scope_and_credit": "The clause formalizes the Sierpiński adjacency recalled in Section Two. The same predicate is used on the entire graph in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entire vertex set dominates through the membership alternative. The empty set fails on any nonempty graph because every vertex would require a selected neighbor.",
+      "clause": "dominating-set",
+      "conclusion": "The disjunction is equivalent to the paper’s requirement that every vertex outside the set has a neighbor in it. It imposes no additional neighbor condition on a vertex already selected.",
+      "definitions": "The finite set is coerced to a set of vertices for membership. Its domination condition is the disjunction of membership and an adjacent vertex belonging to the set.",
+      "dependencies": "The domination test uses vertex adjacency and membership in the candidate set. It is the first part of the conjunction that defines eligible sets.",
+      "hypotheses": "The graph is finite, simple and undirected by construction. The candidate is a finite subset of its vertices and the condition applies to every vertex outside that subset.",
+      "nonvacuity": "The graph has at least the constant zero word, and the full finite vertex set always satisfies the domination condition.",
+      "quantifiers": "Lean considers every vertex. A selected vertex satisfies the membership alternative, and each unselected vertex must have some adjacent vertex in the selected finite set.",
+      "scope_and_credit": "The definition follows Božović’s Section Two. It is the usual domination component of the limited domination notion recalled there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full vertex set the counted difference is empty. When the limit equals one, a selected vertex may have zero or one outside neighbor.",
+      "clause": "selected-vertex-bound",
+      "conclusion": "The number of open neighbors outside the candidate set is at most the limit for every selected vertex, exactly the restriction in Section Two.",
+      "definitions": "The finite neighbor set is the open neighborhood. Its difference with the selected set consists of the outside neighbors, and its cardinality is their number.",
+      "dependencies": "The clause uses the open graph neighborhood represented as a finite set, finite set difference and cardinality. The set on the right of the difference is the candidate itself.",
+      "hypotheses": "The bound is imposed together with domination. It applies at selected vertices and uses the prescribed positive limit with equality permitted.",
+      "nonvacuity": "The full set dominates and yields cardinality zero for every neighbor difference, so eligible subsets exist for each admissible set of parameters.",
+      "quantifiers": "Each selected vertex is tested individually. The universal quantifier in Lean ranges over vertices that belong to the candidate set, matching the source.",
+      "scope_and_credit": "Section Two attributes limited domination to the earlier literature and fixes its definition for the paper. Conjecture Twelve uses this exact selected vertex condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a complete graph of word length one the definition still considers all eligible subsets, including the full vertex set.",
+      "clause": "minimum-definition",
+      "conclusion": "The infimum of the realized natural cardinalities is the minimum in the paper because the set is nonempty and the natural numbers are well ordered.",
+      "definitions": "The finite subset must satisfy the entire limited domination predicate before its cardinality can be included in the set.",
+      "dependencies": "The definition uses natural infimum on the set of cardinalities and finite cardinality of the subsets satisfying the conjunction.",
+      "hypotheses": "The vertex graph is finite and the outside neighbor bound applies to the selected vertices. These are the conditions used to determine eligible subsets.",
+      "nonvacuity": "The full vertex set yields an eligible cardinality, and well ordering supplies a least realized cardinality for every admissible triple.",
+      "quantifiers": "A natural number belongs to the cardinality set exactly when an eligible finite vertex set of that size exists.",
+      "scope_and_credit": "Section Two of Božović’s paper defines the minimum limited domination number. This is the parameter appearing in Conjecture Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At word length one the power is one, so the formula becomes the alphabet size minus the limit. At the upper limit the first factor is one.",
+      "clause": "minimum-cardinality-formula",
+      "conclusion": "The first factor is the alphabet size minus the limit. The second factor is the alphabet size raised to the power of word length minus one. Their product is the exact attained minimum, which supplies both attainment and a universal lower bound.",
+      "definitions": "The set of candidate cardinalities is nonempty because it includes the size of the entire finite vertex set. The natural infimum of this set is its minimum and is attained by an eligible set.",
+      "dependencies": "The right side uses natural subtraction, multiplication and exponentiation. The left side relies on the previous graph and eligible set definitions and the natural number infimum.",
+      "hypotheses": "The formula uses the positive word length and the prescribed bounds on the alphabet and the limit. The rank and the difference on the right agree with the integer operations throughout that range.",
+      "nonvacuity": "Taking the full vertex set shows the cardinality set is nonempty. Since natural numbers are well ordered, the infimum is witnessed, including the smallest admissible graph.",
+      "quantifiers": "For every admissible triple the natural candidate sizes are exactly those realized by some eligible finite subset. The equality refers to the least of those sizes.",
+      "scope_and_credit": "Božović’s Conjecture Twelve states the full equality. Theorems Ten and Eleven prove restrictions of it, and the cited Trureturing result supplies a proof of the full assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a3da0eed75c9c56fb41e73065c0de8c18d9dc4976a74edaf5c34aca29945fe5",
+  "repository": "lean4human/L4H-20261211-224845-ED3B-BozovicSierpinskiLimitedDomination",
+  "reviewer_operation": "site-review-41jkehLUPs96-oC98ZoYoDQGPohIIH8c920tZuc552M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Six of Božović’s first preprint poses the universal exact formula. The frozen text and Lean target preserve the full parameter domain, the word vertices, all three adjacency tests, the domination condition, the limit on outside neighbors of selected vertices, and the exact attained minimum. The proofs of the two special cases in Section Five do not narrow the target.",
+  "source_digest": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f",
+  "target_id": "proposition"
+}
