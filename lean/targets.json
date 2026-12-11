@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224845-ED3B-BozovicSierpinskiLimitedDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$, $m$, and $k$ be integers with $n\\ge 1$ and $1\\le k\\le m-1$. Prove Božović’s conjectured formula\n$$\\gamma_k^{\\mathrm L}(S(n,m))=(m-k)m^{\\,n-1}.$$",
+          "title": "Božović’s Conjecture Twelve on limited domination in Sierpiński graphs",
+          "value": "Determine the minimum size of a limited dominating set for every Sierpiński graph and every positive limit strictly below the alphabet size."
+        },
+        "zh": {
+          "statement": "设 $n$、$m$、$k$ 为整数，满足 $n\\ge 1$ 且 $1\\le k\\le m-1$。证明 Božović 提出的公式\n$$\\gamma_k^{\\mathrm L}(S(n,m))=(m-k)m^{\\,n-1}.$$",
+          "title": "Božović 关于谢尔宾斯基图受限支配的猜想十二",
+          "value": "确定任意谢尔宾斯基图的受限支配集最小基数，覆盖所有小于字母表大小的正整数限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dragana Božović"
+        ],
+        "locator": "Version one, Section Six, Conjecture Twelve",
+        "path": "README.md",
+        "prior_credit": "Dragana Božović posed the conjecture and established the special cases in Section Five, Theorems Ten and Eleven. The Trureturing project supplied the full Lean proof.",
+        "revision": "13714d0f8d59b1087608729fb8b24010d40a2f80",
+        "sha256": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f"
+      },
+      "state": "preparing",
+      "target_digest": "25e2ab514311d521e142c399c5e4b50b54d33571ddfdb65536e5293b67bc40a4"
+    }
+  }
 }
