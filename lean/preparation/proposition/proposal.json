@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$, $m$, and $k$ be integers with $n\\ge 1$ and $1\\le k\\le m-1$. Prove Božović’s conjectured formula",
+      "id": "parameter-range",
+      "lean_fragment": "  exact ∀ n m k : ℕ, 1 ≤ n → 2 ≤ m → 1 ≤ k → k ≤ m - 1 →\n    let r := n - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hypotheses imply $m\\ge 2$. The Sierpiński graph $S(n,m)$ has vertex set $\\{0,1,\\ldots,m-1\\}^{n}$.",
+      "id": "word-vertices",
+      "lean_fragment": "    let r := n - 1\n    let Vertex := Fin (r + 1) → Fin m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two words $u$ and $v$ are adjacent exactly when some $h\\in\\{1,\\ldots,n\\}$ satisfies all three conditions.\n- $u_t=v_t$ for every $t<h$.\n- $u_h\\ne v_h$.\n- $u_t=v_h$ and $v_t=u_h$ for every $t>h$.",
+      "id": "first-difference-adjacency",
+      "lean_fragment": "    let adj (u v : Vertex) : Prop :=\n      ∃ h : Fin (r + 1),\n        (∀ t : Fin (r + 1), t < h → u t = v t) ∧\n        u h ≠ v h ∧\n        (∀ t : Fin (r + 1), h < t → u t = v h ∧ v t = u h)\n    let graph : SimpleGraph Vertex := {\n      Adj := adj\n      symm := ⟨fun u v huv => by\n        rcases huv with ⟨h, hp, hd, hs⟩\n        exact ⟨h, fun t ht => (hp t ht).symm, hd.symm,\n          fun t ht => ⟨(hs t ht).2, (hs t ht).1⟩⟩⟩\n      loopless := ⟨fun u huu => by\n        rcases huu with ⟨h, _, hd, _⟩\n        exact hd rfl⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple undirected graph $G$, write $N_G(u)$ for the open neighborhood of $u$. A set $D\\subseteq V(G)$ is dominating if every vertex in $V(G)\\setminus D$ has a neighbor in $D$.",
+      "id": "dominating-set",
+      "lean_fragment": "    let limited (D : Finset Vertex) : Prop :=\n      (∀ u : Vertex, u ∈ (D : Set Vertex) ∨\n        ∃ v ∈ (D : Set Vertex), graph.Adj u v) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is a $k$-limited dominating set if it is dominating and $|N_G(u)\\setminus D|\\le k$ for every $u\\in D$.",
+      "id": "selected-vertex-bound",
+      "lean_fragment": "    let limited (D : Finset Vertex) : Prop :=\n      (∀ u : Vertex, u ∈ (D : Set Vertex) ∨\n        ∃ v ∈ (D : Set Vertex), graph.Adj u v) ∧\n      ∀ u ∈ D, (graph.neighborFinset u \\ D).card ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\gamma_k^{\\mathrm L}(G)$ is the minimum cardinality of such a set.",
+      "id": "minimum-definition",
+      "lean_fragment": "    sInf {s : ℕ | ∃ D : Finset Vertex, limited D ∧ D.card = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Božović’s conjectured formula\n$$\\gamma_k^{\\mathrm L}(S(n,m))=(m-k)m^{\\,n-1}.$$",
+      "id": "minimum-cardinality-formula",
+      "lean_fragment": "    sInf {s : ℕ | ∃ D : Finset Vertex, limited D ∧ D.card = s} =\n      (m - k) * m ^ r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13714d0f8d59b1087608729fb8b24010d40a2f80",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the exact minimum cardinality. It requires every unselected vertex to have a selected neighbor and every selected vertex to have at most the prescribed number of unselected neighbors. The proposed value is the alphabet size minus the limit, multiplied by the alphabet size raised to the word length minus one.",
+      "credit": "Dragana Božović posed Conjecture Twelve and proved the special cases in Theorems Ten and Eleven of the same preprint. The Trureturing project supplied the full Lean proof in its cited theorem.",
+      "motivation": "Božović determined the limited domination number when the permitted number of outside neighbors is one and when the alphabet has three letters. She asked whether a single formula gives the minimum for every positive word length and every positive limit smaller than the alphabet size.",
+      "statement": "Let $n$, $m$, and $k$ be integers with $n\\ge 1$ and $1\\le k\\le m-1$. Prove Božović’s conjectured formula\n$$\\gamma_k^{\\mathrm L}(S(n,m))=(m-k)m^{\\,n-1}.$$",
+      "title": "Božović’s Conjecture Twelve on limited domination in Sierpiński graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画受限支配集的精确最小基数。每个未选顶点必须与某个已选顶点相邻，每个已选顶点的未选邻点数至多为给定上限。公式是字母表大小减去上限所得的差，乘以字母表大小的幂，其中指数为词长减一。",
+      "credit": "Dragana Božović 在预印本中提出猜想十二，并在定理十和十一证明特例。引文所指的完整 Lean 证明由 Trureturing 项目提供。",
+      "motivation": "Božović 已确定外邻点上限为一以及字母表大小为三时的受限支配数。她提出一个统一公式，覆盖任意正词长和任意小于字母表大小的正整数上限。",
+      "statement": "设 $n$、$m$、$k$ 为整数，满足 $n\\ge 1$ 且 $1\\le k\\le m-1$。证明 Božović 提出的公式\n$$\\gamma_k^{\\mathrm L}(S(n,m))=(m-k)m^{\\,n-1}.$$",
+      "title": "Božović 关于谢尔宾斯基图受限支配的猜想十二"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224845-ED3B-BozovicSierpinskiLimitedDomination",
+  "review_scope": {
+    "boundary_cases": "The word length may be one, in which case the graph is a complete graph and the exponent is zero. The limit may equal one or one less than the alphabet size. Alphabet size two and limit one give the smallest admissible alphabet.",
+    "correspondence": {
+      "conclusion": "For every admissible triple, the least size is the alphabet size minus the limit, multiplied by the alphabet size raised to one less than the word length.",
+      "correspondence": "The graph uses finite indexed digits and the paper’s three adjacency clauses. The eligible finite subsets give a nonempty set of natural cardinalities whose infimum is the attained minimum.",
+      "definitions": "Vertices are fixed length words, adjacency is determined by the first differing coordinate and exchanged constant suffixes, and the minimum is over dominating sets satisfying the selected vertex bound.",
+      "hypotheses": "Word length and the limit are positive integers, and the limit is at most the alphabet size minus one. These bounds imply an alphabet size of at least two and justify the natural number representation.",
+      "reviewer": "site-review-41jkehLUPs96-oC98ZoYoDQGPohIIH8c920tZuc552M",
+      "scope": "The formal target is the universal equality in Conjecture Twelve. Božović’s two special case theorems supply context, and Trureturing’s fixed declaration provides a proof of the universal assertion.",
+      "source_statement": "The frozen statement expresses Dragana Božović’s Conjecture Twelve in Section Six of the first arXiv version. The definitions follow Section Two of that version."
+    },
+    "dependencies": "The frozen target uses Mathlib finite types, simple graphs, their finite open neighborhoods and the natural number infimum. The proof reference is the separate Trureturing declaration fixed at the cited commit.",
+    "domains": "The paper uses integers subject to bounds that force positivity. Lean quantifies their natural number representatives. Finite indices preserve the coordinate order after shifting the paper’s one based indices by one.",
+    "nonvacuity": "The parameter bounds admit word length one, alphabet size two and limit one. For each admissible triple the whole finite vertex set is dominating and has zero outside neighbors at every selected vertex.",
+    "preparer": "site-publication-13714d0f8d59b1087608729fb8b24010d40a2f80",
+    "reviewer": "site-review-41jkehLUPs96-oC98ZoYoDQGPohIIH8c920tZuc552M",
+    "source_sha256": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f",
+    "target_digest": "25e2ab514311d521e142c399c5e4b50b54d33571ddfdb65536e5293b67bc40a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dragana Božović"
+    ],
+    "locator": "Version one, Section Six, Conjecture Twelve",
+    "path": "README.md",
+    "prior_credit": "Dragana Božović posed the conjecture and established the special cases in Section Five, Theorems Ten and Eleven. The Trureturing project supplied the full Lean proof.",
+    "revision": "13714d0f8d59b1087608729fb8b24010d40a2f80",
+    "sha256": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f"
+  },
+  "source_digest": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f",
+  "sources": {
+    "README.md": {
+      "sha256": "d01c999e44ba50b5ad6fc7344981587482836caf12b0747b17bb7a5097150b2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ n m k : ℕ, 1 ≤ n → 2 ≤ m → 1 ≤ k → k ≤ m - 1 →\n    let r := n - 1\n    let Vertex := Fin (r + 1) → Fin m\n    let adj (u v : Vertex) : Prop :=\n      ∃ h : Fin (r + 1),\n        (∀ t : Fin (r + 1), t < h → u t = v t) ∧\n        u h ≠ v h ∧\n        (∀ t : Fin (r + 1), h < t → u t = v h ∧ v t = u h)\n    let graph : SimpleGraph Vertex := {\n      Adj := adj\n      symm := ⟨fun u v huv => by\n        rcases huv with ⟨h, hp, hd, hs⟩\n        exact ⟨h, fun t ht => (hp t ht).symm, hd.symm,\n          fun t ht => ⟨(hs t ht).2, (hs t ht).1⟩⟩⟩\n      loopless := ⟨fun u huu => by\n        rcases huu with ⟨h, _, hd, _⟩\n        exact hd rfl⟩ }\n    let limited (D : Finset Vertex) : Prop :=\n      (∀ u : Vertex, u ∈ (D : Set Vertex) ∨\n        ∃ v ∈ (D : Set Vertex), graph.Adj u v) ∧\n      ∀ u ∈ D, (graph.neighborFinset u \\ D).card ≤ k\n    sInf {s : ℕ | ∃ D : Finset Vertex, limited D ∧ D.card = s} =\n      (m - k) * m ^ r\n",
+    "state": "preparing",
+    "target_digest": "25e2ab514311d521e142c399c5e4b50b54d33571ddfdb65536e5293b67bc40a4"
+  },
+  "target_id": "proposition"
+}
